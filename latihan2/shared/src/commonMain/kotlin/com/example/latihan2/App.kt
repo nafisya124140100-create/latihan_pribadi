@@ -7,37 +7,37 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.example.latihan2.data.ambilLaporan
-import com.example.latihan2.data.ambilRiwayat
-import com.example.latihan2.data.muatDetail
-import kotlinx.coroutines.async
+import com.example.latihan2.data.pantauStatus
+import com.example.latihan2.model.label
+import kotlinx.coroutines.flow.collect
 import kotlin.system.measureTimeMillis
 
 @Composable
 fun App() {
     LaunchedEffect(Unit) {
+        val aliran = pantauStatus(7)
 
-        val waktuBersamaan = measureTimeMillis {
-            val laporan = async { ambilLaporan(7) }
-            val riwayat = async { ambilRiwayat(7) }
-            laporan.await()
-            riwayat.await()
+        println("Sebelum collect")
+        val waktuPertama = measureTimeMillis {
+            aliran.collect { status ->
+                println(status.label())
+            }
         }
+        println("Sesudah collect")
+        println("Lama collect pertama: $waktuPertama ms")
 
-        val waktuBerurutan = measureTimeMillis {
-            ambilLaporan(7)
-            ambilRiwayat(7)
+        // Collect kedua
+        println("Sebelum collect kedua")
+        val waktuKedua = measureTimeMillis {
+            aliran.collect { status ->
+                println(status.label())
+            }
         }
-
-        println("HASIL UJI COROUTINES")
-        println("Bersamaan: $waktuBersamaan ms")
-        println("Berurutan: $waktuBerurutan ms")
-
-        val detail = muatDetail(7)
-        println("Detail dari IO Dispatcher: ${detail.judul}")
+        println("Sesudah collect kedua")
+        println("Lama collect kedua: $waktuKedua ms")
     }
 
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text("Cek logcat untuk melihat hasil Coroutines!")
+        Text("Cek logcat!")
     }
 }
