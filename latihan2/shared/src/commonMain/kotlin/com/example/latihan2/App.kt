@@ -25,9 +25,10 @@ fun App() {
 
         val waktuBerurutan = measureTimeMillis {
             ambilLaporan(7)
-            ambilRiwayat(7)
+            ambilRiwayat(7)// 1800 ms: karena .await() bikin program nunggu tugas pertama selesai dulu, baru lanjut ke sini. Jadi berurutan, bukan barengan.
         }
-
+        // Kalau async { }.await() ditulis 1 baris: println(async { ambilLaporan(7) }.await().judul)
+        // Waktunya juga bakal balik 1800 ms karena langsung ditunggu di tempat.
         println("HASIL UJI COROUTINES")
         println("Bersamaan: $waktuBersamaan ms")
         println("Berurutan: $waktuBerurutan ms")
