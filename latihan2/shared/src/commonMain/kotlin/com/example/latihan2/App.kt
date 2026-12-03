@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.latihan2.data.ambilLaporan
 import com.example.latihan2.data.ambilRiwayat
+import com.example.latihan2.data.muatDetail
 import kotlinx.coroutines.async
 import kotlin.system.measureTimeMillis
 
@@ -25,13 +26,15 @@ fun App() {
 
         val waktuBerurutan = measureTimeMillis {
             ambilLaporan(7)
-            ambilRiwayat(7)// 1800 ms: karena .await() bikin program nunggu tugas pertama selesai dulu, baru lanjut ke sini. Jadi berurutan, bukan barengan.
+            ambilRiwayat(7)
         }
-        // Kalau async { }.await() ditulis 1 baris: println(async { ambilLaporan(7) }.await().judul)
-        // Waktunya juga bakal balik 1800 ms karena langsung ditunggu di tempat.
+
         println("HASIL UJI COROUTINES")
         println("Bersamaan: $waktuBersamaan ms")
         println("Berurutan: $waktuBerurutan ms")
+
+        val detail = muatDetail(7)
+        println("Detail dari IO Dispatcher: ${detail.judul}")
     }
 
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
