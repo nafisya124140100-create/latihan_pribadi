@@ -10,9 +10,9 @@ import androidx.compose.ui.unit.dp
 import com.example.latihan2.data.pantauStatus
 import com.example.latihan2.model.StatusLaporan
 import com.example.latihan2.model.label
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
+import com.example.latihan2.data.SumberLaporanPalsu
 
 @Composable
 fun App() {
@@ -20,10 +20,14 @@ fun App() {
 
     LaunchedEffect(Unit) {
         var textSementara = ""
+        val sumberPalsu = SumberLaporanPalsu()
+        sumberPalsu.pantau(7).collect { laporan ->
+            println("Status berubah: ${laporan.status.label()}")
+        }
 
         pantauStatus(7)
-            .filter { it is StatusLaporan.Diproses } // (hanya ambil yang Diproses)
-            .map { (it as StatusLaporan.Diproses).petugas } // Ubah jadi String (ambil nama petugas)
+            .filter { it is StatusLaporan.Diproses }
+            .map { (it as StatusLaporan.Diproses).petugas }
             .collect { petugas ->
                 textSementara += "Ditangani oleh: $petugas\n"
                 hasilTeks = textSementara
