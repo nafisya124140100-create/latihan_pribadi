@@ -22,10 +22,10 @@ fun App() {
         var textSementara = ""
 
         pantauStatus(7)
-            .map { it.label() } // ERROR: Mengubah StatusLaporan menjadi String
-            .filter { it is StatusLaporan.Baru } // ERROR: 'it' sekarang String, bukan StatusLaporan
-            .collect { statusTeks ->
-                textSementara += "Lolos filter: $statusTeks\n"
+            .filter { it is StatusLaporan.Diproses } // (hanya ambil yang Diproses)
+            .map { (it as StatusLaporan.Diproses).petugas } // Ubah jadi String (ambil nama petugas)
+            .collect { petugas ->
+                textSementara += "Ditangani oleh: $petugas\n"
                 hasilTeks = textSementara
             }
     }
