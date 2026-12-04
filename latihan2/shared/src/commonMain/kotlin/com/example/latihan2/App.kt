@@ -9,9 +9,18 @@ import androidx.compose.ui.Modifier
 import com.example.latihan2.model.Laporan
 import com.example.latihan2.model.StatusLaporan
 import com.example.latihan2.ui.LayarDaftar
+import com.example.latihan2.ui.BarisLokasi
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
+import com.example.latihan2.ui.FotoLaporan
+
 
 @Composable
 fun App() {
+
     val contohLaporan = listOf(
         Laporan(1, "Proyektor mati", "GKU 1", null, StatusLaporan.Baru),
         Laporan(2, "AC mati", "GKU 2", null, StatusLaporan.Diproses("Pak Joko")),
@@ -20,10 +29,19 @@ fun App() {
 
     MaterialTheme {
         Surface(
-            modifier = Modifier.fillMaxSize().safeDrawingPadding(),
-            color = MaterialTheme.colorScheme.background
+            modifier = Modifier.fillMaxSize().safeDrawingPadding()
         ) {
-            LayarDaftar(semua = contohLaporan)
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(32.dp),
+                verticalArrangement = Arrangement.Center, // Bikin turun ke tengah layar
+                horizontalAlignment = Alignment.CenterHorizontally // Bikin rata tengah
+            ) {
+                //LayarDaftar(semua = contohLaporan)
+                //BarisLokasi(lokasi = "Gedung Kuliah Umum 1 ", waktu = "08.10")
+                FotoLaporan(laporan = contohLaporan[2])
+            }
         }
     }
 }
