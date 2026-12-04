@@ -12,6 +12,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.fillMaxWidth
+
 
 @Composable
 fun FormLaporan() {
@@ -37,7 +40,18 @@ fun FormLaporan() {
             onValueChange = { deskripsi = it },
             singleLine = false
         )
-
         Text("Pratinjau: $judul di $lokasi")
+
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = {
+                judul = ""
+                lokasi = ""
+                deskripsi = ""
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Kosongkan")
+        }
     }
 }
