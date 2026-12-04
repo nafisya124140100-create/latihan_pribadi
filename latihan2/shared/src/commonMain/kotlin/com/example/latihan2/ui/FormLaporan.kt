@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 
 @Composable
 fun FormLaporan() {
-    var judul by remember { mutableStateOf("") }
+    var judul by mutableStateOf("")
     var lokasi by remember { mutableStateOf("") }
     var deskripsi by remember { mutableStateOf("") }
 
