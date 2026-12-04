@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.example.latihan2.ui.FotoLaporan
 import com.example.latihan2.ui.ContohModifier
 import com.example.latihan2.ui.SapaanPelapor
+import com.example.latihan2.ui.KartuLaporan
 
 @Composable
 fun App() {
@@ -40,10 +41,10 @@ fun App() {
                 horizontalAlignment = Alignment.CenterHorizontally // Bikin rata tengah
             ) {
                 //LayarDaftar(semua = contohLaporan)
-                SapaanPelapor(nama = "Budi")
-                BarisLokasi(lokasi = "Gedung Kuliah Umum 1 ", waktu = "08.10")
+                //SapaanPelapor(nama = "Budi")
+                //BarisLokasi(lokasi = "Gedung Kuliah Umum 1 ", waktu = "08.10")
                 //FotoLaporan(laporan = contohLaporan[2])
-                ContohModifier()
+                KartuLaporan(laporan = contohLaporan[2])
             }
         }
     }
