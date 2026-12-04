@@ -14,7 +14,14 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import com.example.latihan2.data.SumberLaporanPalsu
 import com.example.latihan2.ui.SapaanPelapor
+import androidx.compose.runtime.Composable
 
-fun main() {
-    SapaanPelapor(nama = "Rina")
+@Composable
+fun App() {
+    TampilanUtama()
+}
+
+@Composable
+fun TampilanUtama() {
+    SapaanPelapor(nama = "Rian")
 }
