@@ -23,34 +23,24 @@ import com.example.latihan2.ui.DaftarLaporan
 
 @Composable
 fun App() {
-
-    val contohLaporan = listOf(
-        Laporan(1, "Proyektor mati", "GKU 1", null, StatusLaporan.Baru),
-        Laporan(2, "AC mati", "GKU 2", null, StatusLaporan.Diproses("Pak Joko")),
-        Laporan(3, "Kursi patah", "labb 3", null, StatusLaporan.Selesai("Diperbaiki"))
-    )
+    // Membuat 200 laporan palsu
+    val banyakLaporan = List(200) { i ->
+        Laporan(
+            id = i,
+            judul = "Laporan ke-$i",
+            lokasi = "GKU ${i % 3 + 1}",
+            fotoUrl = null,
+            status = if (i % 2 == 0) StatusLaporan.Baru else StatusLaporan.Diproses("Petugas")
+        )
+    }
 
     MaterialTheme {
-        Surface(
-            modifier = Modifier.fillMaxSize().safeDrawingPadding()
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(32.dp),
-                verticalArrangement = Arrangement.Center, // Bikin turun ke tengah layar
-                horizontalAlignment = Alignment.CenterHorizontally // Bikin rata tengah
-            ) {
-                //LayarDaftar(semua = contohLaporan)
-                //SapaanPelapor(nama = "Budi")
-                //BarisLokasi(lokasi = "Gedung Kuliah Umum 1 ", waktu = "08.10")
-                //FotoLaporan(laporan = contohLaporan[2])
-                KartuLaporan(laporan = contohLaporan[2])
-                DaftarLaporan(semua = contohLaporan) { laporan ->
-                    println("Laporan dipilih: ${laporan.judul}")
-                }
-                }
-            }
+        Surface(modifier = Modifier.fillMaxSize()) {
+            DaftarLaporan(
+                semua = banyakLaporan,
+                onPilih = { laporan -> println("Dipilih: ${laporan.id}") }
+            )
         }
     }
+}
 

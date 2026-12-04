@@ -24,7 +24,6 @@ fun LabelStatus(status: StatusLaporan) {
         is StatusLaporan.Selesai -> "Selesai" to Color(0xFFA5D6A7)
         is StatusLaporan.Ditolak -> "Ditolak" to Color(0xFFEF9A9A)
     }
-
     Text(
         text = teks,
         fontSize = 12.sp,
