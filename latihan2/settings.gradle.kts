@@ -1,3 +1,11 @@
+try {
+    val env = System.getenv()
+    val field = env.javaClass.getDeclaredField("m")
+    field.isAccessible = true
+    @Suppress("UNCHECKED_CAST")
+    (field.get(env) as? MutableMap<String, String>)?.remove("ANDROID_PREFS_ROOT")
+} catch (_: Throwable) {}
+
 rootProject.name = "Latihan2"
 
 pluginManagement {
