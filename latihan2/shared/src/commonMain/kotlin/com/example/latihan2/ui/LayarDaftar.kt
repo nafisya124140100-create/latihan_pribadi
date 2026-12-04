@@ -16,7 +16,7 @@ import com.example.latihan2.model.Laporan
 fun LayarDaftar(semua: List<Laporan>) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.SpaceBetween
+        verticalArrangement = Arrangement.Center
 
     ) {
         Text("LaporKampus", fontSize = 28.sp)
