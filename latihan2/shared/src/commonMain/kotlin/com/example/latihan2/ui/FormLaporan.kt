@@ -13,14 +13,14 @@ import androidx.compose.runtime.setValue
 @Composable
 fun FormLaporan() {
 
-    val judulState = rememberSaveable { mutableStateOf("") }
+    var judul: String by rememberSaveable { mutableStateOf("") }
 
     Column {
         TextField(
-            value = judulState.value,
-            onValueChange = { judulState.value = it },
+            value = judul,
+            onValueChange = { judul = it },
             label = { Text("Judul") }
         )
-        Text("${judulState.value.length} dari 40 karakter")
+        Text("${judul.length} dari 40 karakter")
     }
 }
