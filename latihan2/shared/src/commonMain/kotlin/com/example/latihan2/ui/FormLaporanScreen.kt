@@ -15,8 +15,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @Composable
 fun FormLaporanScreen(
     vm: FormLaporanViewModel = viewModel()
+            selesai: () -> Uni
 ) {
     val state by vm.uiState.collectAsState()
+
+    LaunchedEffect(state.pesan) {
+        if (state.pesan == "Laporan terkirim") {
+            selesai()
+            vm.resetPesan()
+    }
 
     Column(
         modifier = Modifier.padding(16.dp),
