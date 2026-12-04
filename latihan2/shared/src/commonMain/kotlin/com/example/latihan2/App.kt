@@ -19,6 +19,7 @@ import com.example.latihan2.ui.FotoLaporan
 import com.example.latihan2.ui.ContohModifier
 import com.example.latihan2.ui.SapaanPelapor
 import com.example.latihan2.ui.KartuLaporan
+import com.example.latihan2.ui.DaftarLaporan
 
 @Composable
 fun App() {
@@ -45,8 +46,11 @@ fun App() {
                 //BarisLokasi(lokasi = "Gedung Kuliah Umum 1 ", waktu = "08.10")
                 //FotoLaporan(laporan = contohLaporan[2])
                 KartuLaporan(laporan = contohLaporan[2])
+                DaftarLaporan(semua = contohLaporan) { laporan ->
+                    println("Laporan dipilih: ${laporan.judul}")
+                }
+                }
             }
         }
     }
-}
 
