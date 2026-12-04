@@ -19,8 +19,8 @@ fun App() {
     val contohLaporan = listOf(
         Laporan(1, "Proyektor mati", "GKU 1", null, StatusLaporan.Baru),
         Laporan(2, "AC mati", "GKU 2", null, StatusLaporan.Diproses("Pak Joko")),
-        Laporan(3, "Kursi patah", "labb 3", null, StatusLaporan.Selesai("Diperbaiki")),
-        Laporan(4, "AC bocor", "GKU 4", null, StatusLaporan.Selesai("Sudah diperbaiki"))
+        Laporan(3, "Kursi patah", "labtek 3", null, StatusLaporan.Selesai("Diperbaiki")),
+        Laporan(4, "AC bocor", "labtek 1", null, StatusLaporan.Selesai("Sudah diperbaiki"))
     )
 
     MaterialTheme {
