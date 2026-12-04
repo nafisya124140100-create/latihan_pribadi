@@ -32,11 +32,10 @@ fun FormLaporanScreen(
             value = state.lokasi,
             onValueChange = { vm.ubahLokasi(it) }
         )
-
+        //pesan galat ,judul minimal tiga huruf
         if (state.judul.isNotEmpty() && state.judul.length < 3) {
             Text("Judul minimal 3 huruf", color = androidx.compose.ui.graphics.Color.Red)
         }
-
         Button(
             onClick = { vm.kirim() },
             enabled = state.bisaKirim
