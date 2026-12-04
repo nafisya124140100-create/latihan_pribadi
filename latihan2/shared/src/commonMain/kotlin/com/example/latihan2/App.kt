@@ -15,13 +15,18 @@ import kotlinx.coroutines.flow.map
 import com.example.latihan2.data.SumberLaporanPalsu
 import com.example.latihan2.ui.SapaanPelapor
 import androidx.compose.runtime.Composable
+import com.example.latihan2.ui.TombolAksi
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Arrangement
 
 @Composable
 fun App() {
-    TampilanUtama()
-}
-
-@Composable
-fun TampilanUtama() {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
     SapaanPelapor(nama = "Rian")
+    TombolAksi()
+    }
 }
