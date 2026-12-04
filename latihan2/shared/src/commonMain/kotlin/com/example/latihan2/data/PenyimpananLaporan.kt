@@ -18,8 +18,7 @@ object PenyimpananLaporan {
                 judul = judul,
                 lokasi = lokasi,
                 fotoUrl = null,
-
-                status = StatusLaporan.Baru
+                status = com.example.latihan2.model.StatusLaporan.Baru
             )
         }
     }
