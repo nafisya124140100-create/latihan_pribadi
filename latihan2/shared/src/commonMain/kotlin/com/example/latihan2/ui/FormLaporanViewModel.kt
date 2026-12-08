@@ -2,14 +2,17 @@ package com.example.latihan2.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.delay
+import com.example.latihan2.data.Sumber
+import com.example.latihan2.data.pesanUntuk
+import com.example.latihan2.model.Laporan
+import com.example.latihan2.model.StatusLaporan
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.update
-import com.example.latihan2.data.PenyimpananLaporan
-class FormLaporanViewModel : ViewModel() {
+import kotlinx.coroutines.launch
+
+class FormLaporanViewModel(private val sumber: Sumber<Laporan>) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState: StateFlow<FormLaporanUiState> = _uiState.asStateFlow()
 
@@ -29,16 +32,21 @@ class FormLaporanViewModel : ViewModel() {
         if (!_uiState.value.bisaKirim) return
 
         viewModelScope.launch {
-            _uiState.update { it.copy(sedangMengirim = true) }
+            _uiState.update { it.copy(sedangMengirim = true, pesan = null) }
+            try {
+                val laporanBaru = Laporan(
+                    id = 0,
+                    judul = _uiState.value.judul,
+                    lokasi = _uiState.value.lokasi,
+                    fotoUrl = null,
+                    status = StatusLaporan.Baru
+                )
 
-            delay(800)
-
-            PenyimpananLaporan.tambah(
-                _uiState.value.judul,
-                _uiState.value.lokasi
-            )
-
-            _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
+                sumber.kirim(laporanBaru)
+                _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
+            } catch (e: Exception) {
+                _uiState.update { it.copy(sedangMengirim = false, pesan = pesanUntuk(e)) }
+            }
         }
     }
 }

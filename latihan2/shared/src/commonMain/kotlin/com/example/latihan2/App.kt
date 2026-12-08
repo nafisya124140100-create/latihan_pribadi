@@ -93,7 +93,19 @@ fun LaporKampusApp() {
                 }
 
                 composable<RuteForm> {
-                    FormLaporanScreen(selesai = { nav.popBackStack() })
+                    val vmForm: FormLaporanViewModel = viewModel {
+                        FormLaporanViewModel(SumberLaporanJaringan(LaporanApi()))
+                    }
+                    FormLaporanScreen(
+                        vm = vmForm,
+                        selesai = {
+                            if (nav.previousBackStackEntry != null) {
+                                nav.popBackStack()
+                            } else {
+                                nav.pindahTab(RuteBeranda)
+                            }
+                        }
+                    )
                 }
 
                 composable<RuteDetail> { entry ->

@@ -8,7 +8,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 object PenyimpananLaporan {
-    private val _daftar = MutableStateFlow<List<Laporan>>(emptyList())
+    private val _daftar = MutableStateFlow<List<Laporan>>(
+        listOf(
+            Laporan(1, "Proyektor mati", "GKU 1 R201", null, StatusLaporan.Baru),
+            Laporan(2, "AC mati", "GKU 2 R302", null, StatusLaporan.Diproses("Pak Joko")),
+            Laporan(3, "Kursi patah", "Lab 3", null, StatusLaporan.Selesai("Diperbaiki"))
+        )
+    )
     val daftar: StateFlow<List<Laporan>> = _daftar.asStateFlow()
 
     fun tambah(judul: String, lokasi: String) {
@@ -18,7 +24,7 @@ object PenyimpananLaporan {
                 judul = judul,
                 lokasi = lokasi,
                 fotoUrl = null,
-                status = com.example.latihan2.model.StatusLaporan.Baru
+                status = StatusLaporan.Baru
             )
         }
     }
