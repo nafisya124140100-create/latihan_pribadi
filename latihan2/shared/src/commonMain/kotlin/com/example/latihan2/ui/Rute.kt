@@ -1,5 +1,6 @@
 package com.example.latihan2.ui
 
+import androidx.navigation.NavHostController
 import kotlinx.serialization.Serializable
 
 @Serializable object RuteBeranda
@@ -10,10 +11,7 @@ import kotlinx.serialization.Serializable
 
 fun NavHostController.pindahTab(rute: Any) {
     navigate(rute) {
-        popUpTo(graph.findStartDestination().id) {
-            saveState = true
-        }
+        popUpTo(graph.startDestinationId)
         launchSingleTop = true
-        restoreState = true
     }
 }

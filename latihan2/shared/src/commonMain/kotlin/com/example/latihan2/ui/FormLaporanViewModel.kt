@@ -21,6 +21,10 @@ class FormLaporanViewModel : ViewModel() {
         _uiState.update { it.copy(lokasi = teks) }
     }
 
+    fun resetPesan() {
+        _uiState.update { it.copy(pesan = null) }
+    }
+
     fun kirim() {
         if (!_uiState.value.bisaKirim) return
 
