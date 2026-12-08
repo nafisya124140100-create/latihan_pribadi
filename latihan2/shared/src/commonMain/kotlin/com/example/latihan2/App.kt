@@ -60,8 +60,8 @@ fun LaporKampusApp() {
                             NavigationBarItem(
                                 selected = backStackEntry?.destination.isRoute("RuteAsisten"),
                                 onClick = { nav.pindahTab(RuteAsisten) },
-                                icon = { Text("R") },
-                                label = { Text("Riwayat") }
+                                icon = { Text("L") },
+                                label = { Text("Laporkan") }
                             )
                             NavigationBarItem(
                                 selected = backStackEntry?.destination.isRoute("RuteProfil"),
@@ -100,7 +100,9 @@ fun LaporKampusApp() {
                 }
 
                 composable<RuteAsisten> {
-                    TabPlaceholder("Riwayat Laporan")
+                    FormLaporanScreen(
+                        selesai = { nav.pindahTab(RuteBeranda) }
+                    )
                 }
                 composable<RuteProfil> {
                     TabPlaceholder("Panduan Pelaporan Kerusakan")
