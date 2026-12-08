@@ -2,25 +2,26 @@ package com.example.latihan2.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.latihan2.data.ambilLaporan
+import com.example.latihan2.data.LaporanApi
+import com.example.latihan2.data.pesanUntuk
+import com.example.latihan2.data.keLaporan
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class DetailViewModel : ViewModel() {
+class DetailViewModel(private val api: LaporanApi) : ViewModel() {
     private val _uiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
     val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
 
     fun muatDetail(id: Int) {
-        _uiState.value = DetailUiState.Loading
         viewModelScope.launch {
+            _uiState.value = DetailUiState.Loading
             try {
-                // Mengambil dari fungsi yang sudah Anda buat di data/SumberLaporanPalsu.kt
-                val laporan = ambilLaporan(id) 
-                _uiState.value = DetailUiState.Sukses(laporan)
+                val laporanDto = api.getSatu(id)
+                _uiState.value = DetailUiState.Sukses(laporanDto.keLaporan())
             } catch (e: Exception) {
-                _uiState.value = DetailUiState.Gagal("Gagal memuat: ${e.message}")
+                _uiState.value = DetailUiState.Gagal(pesanUntuk(e))
             }
         }
     }

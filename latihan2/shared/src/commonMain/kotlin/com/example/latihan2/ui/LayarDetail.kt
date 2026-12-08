@@ -12,16 +12,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 fun LayarDetail(
     id: Int,
     kembali: () -> Unit,
-    vm: DetailViewModel = viewModel()
+    vm: DetailViewModel
 ) {
-    // Memicu pemuatan data saat layar dibuka
     LaunchedEffect(id) {
         vm.muatDetail(id)
     }
 
     val state by vm.uiState.collectAsState()
 
-    // Tampilan berdasarkan 3 keadaan
     when (val s = state) {
         is DetailUiState.Loading -> {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

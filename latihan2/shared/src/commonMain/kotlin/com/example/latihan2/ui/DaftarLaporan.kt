@@ -8,10 +8,17 @@ import androidx.compose.ui.Modifier
 import com.example.latihan2.model.Laporan
 
 @Composable
-fun DaftarLaporan(semua: List<Laporan>, onPilih: (Laporan) -> Unit) {
+fun DaftarLaporan(
+    semua: List<Laporan>,
+    bukaDetail: (Int) -> Unit
+) {
     LazyColumn(modifier = Modifier.fillMaxSize()) {
+
         items(semua) { laporan ->
-            KartuLaporan(laporan = laporan, onKlik = { onPilih(laporan) })
+            KartuLaporan(
+                laporan = laporan,
+                onKlik = { bukaDetail(laporan.id) }
+            )
         }
     }
 }

@@ -10,12 +10,7 @@ data class LaporanDto(
     val judul: String,
     val lokasi: String,
     val status: String
-) {
-    companion object {
-        fun serializer() = kotlinx.serialization.serializer<LaporanDto>()
-    }
-}
-
+)
 @Serializable
 data class LaporanBaruDto(
     val judul: String,
