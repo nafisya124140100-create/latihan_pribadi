@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.androidApplication)
+    alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.composeCompiler)
 }
 
@@ -21,11 +22,9 @@ dependencies {
 
 android {
     namespace = "com.example.latihan2"
-    compileSdk {
-        version = release(libs.versions.android.compileSdk.get().toInt()) {
-            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
-        }
-    }
+
+    // GANTI BAGIAN compileSdk MENJADI SEPERTI INI:
+    compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
         applicationId = "com.example.latihan2"
